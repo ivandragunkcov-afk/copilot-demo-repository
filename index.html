@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d9cbb6">
+  <meta name="description" content="Персональный цифровой альбом для Лизы.">
+  <title>Лизочка, с днём рождения!</title>
+  <link rel="icon" href="assets/icons/book.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles/fonts.css">
+  <link rel="stylesheet" href="styles/album.css">
+  <script defer src="data/content.js"></script>
+  <script defer src="components/ui.js"></script>
+  <script defer src="components/sections.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="desk">
+    <div class="paper-stack">
+      <div id="sheets"></div>
+      <nav class="sheet-tabs" id="sheet-tabs" aria-label="Листы альбома"></nav>
+    </div>
+    <nav class="page-controls" aria-label="Перелистывание">
+      <button class="page-arrow" id="prev-page" type="button" aria-label="Предыдущий лист"></button>
+      <button class="page-arrow" id="next-page" type="button" aria-label="Следующий лист"></button>
+    </nav>
+  </main>
+  <dialog class="lightbox" id="lightbox" aria-label="Увеличенное изображение">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" type="button" aria-label="Закрыть изображение">×</button>
+      <img id="lightbox-image" alt="">
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </dialog>
+  <dialog class="secret-dialog" id="secret-dialog" aria-label="Записка">
+    <button class="secret-close" type="button" aria-label="Закрыть записку">×</button>
+    <p id="secret-message"></p>
+  </dialog>
+  <noscript><p>Для просмотра альбома включите JavaScript.</p></noscript>
+</body>
+</html>
