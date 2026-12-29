@@ -30,6 +30,7 @@
   function show(index, animate = false) {
     if (index < 0 || index >= order.length) return;
     const old = current;
+    if (order[old] === "cake" && index !== old) window.AlbumCake.stop();
     current = index;
     sheetElements.forEach((sheet, i) => {
       sheet.hidden = i !== index;
@@ -135,5 +136,6 @@
       button.outerHTML = `<div class="media-placeholder"><span class="placeholder-icon">${ui.icon("image")}</span><span>Файл не найден</span></div>`;
     }
   }, true);
+  window.AlbumCake.init();
   show(fromHash());
 })();

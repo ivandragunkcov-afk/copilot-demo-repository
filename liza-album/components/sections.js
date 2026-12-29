@@ -98,5 +98,5 @@
   function longPoem(data) {
     return `<div class="long-poem">${data.stanzas.map(text => `<p>${e(text)}</p>`).join("")}</div>`;
   }
-  window.AlbumSections = { wrap, cover, intro, collage, moments, extras, letter, compliments, longPoem, wishes1: wishes, wishes2: wishes, wishes3: wishes, wishes4: wishes };
+  window.AlbumSections = { wrap, cover, intro, collage, moments, extras, letter, compliments, longPoem, cake: data => window.AlbumCake.render(data), wishes1: wishes, wishes2: wishes, wishes3: wishes, wishes4: wishes };
 })();

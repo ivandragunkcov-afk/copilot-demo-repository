@@ -124,6 +124,7 @@ window.AlbumContent = {
   },
   "order": [
     "cover",
+    "cake",
     "intro",
     "collage",
     "moments",
@@ -148,7 +149,8 @@ window.AlbumContent = {
     "wishes3": "Поздравления 3",
     "wishes4": "Поздравления 4",
     "compliments": "Комплименты",
-    "longPoem": "Стих"
+    "longPoem": "Стих",
+    "cake": "Тортик"
   },
   "wishes1": {
     "items": [
@@ -236,5 +238,9 @@ window.AlbumContent = {
   },
   "secret": {
     "message": "Лизочка, нашла цветочек?)) ❤️\nВот тебе ещё одно «люблю тебя». Просто так."
+  },
+  "cake": {
+    "title": "С 14-летием, Лизочка ❤️",
+    "date": "30 декабря"
   }
 };

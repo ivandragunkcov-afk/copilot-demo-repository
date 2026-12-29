@@ -467,3 +467,67 @@ body.dialog-open { overflow: hidden; }
   .long-poem { columns: 1; }
   .long-poem p { font-size: 23px; }
 }
+
+/* Тортик на день рождения */
+.cake-sheet-content { text-align: center; }
+.cake-sheet-content .sheet-heading { margin-bottom: 0; }
+.cake-date { margin: 6px 0 0; color: var(--muted); font: italic 600 22px var(--serif); }
+.cake-stage { position: relative; width: min(100%, 600px); aspect-ratio: 600 / 370; margin: 0 auto; }
+.cake-stage > img { display: block; width: 100%; height: 100%; }
+.candle {
+  position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -100%);
+  width: clamp(18px, 4.5vw, 30px); height: clamp(38px, 9vw, 68px);
+  padding: 0; border: 0; background: transparent; z-index: 2;
+}
+.candle-body {
+  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: clamp(6px, 1.5vw, 11px); height: 54%;
+  border: 1px solid #805d50; border-radius: 2px 2px 0 0;
+  background: repeating-linear-gradient(135deg, #ffffff85 0 3px, transparent 3px 7px), var(--candle-color);
+}
+.wick { position: absolute; left: 50%; bottom: 54%; width: 2px; height: 9%; background: #584338; transform: translateX(-50%); }
+.flame {
+  position: absolute; bottom: 63%; left: 50%; width: 43%; height: 33%;
+  transform: translateX(-50%) rotate(8deg);
+  border-radius: 65% 35% 55% 45%; background: radial-gradient(ellipse at 50% 70%, #fff6c8 0 25%, #f2b15e 45%, #ce7851 85%);
+  box-shadow: 0 0 8px #e4a85c80; transform-origin: bottom center;
+  animation: flame-flicker 1.6s ease-in-out infinite alternate;
+}
+.candle:nth-of-type(3n) .flame { animation-delay: -.6s; }
+.candle.is-out { cursor: default; }
+.candle.is-out .flame { visibility: hidden; animation: none; }
+@keyframes flame-flicker {
+  from { transform: translateX(-50%) rotate(-5deg) scale(.94, 1); }
+  to { transform: translateX(-50%) rotate(8deg) scale(1, .93); }
+}
+.cake-status { margin: 0 0 10px; font: italic 600 clamp(20px, 2.3vw, 30px)/1.25 var(--serif); color: var(--wine); }
+.cake-actions { display: flex; justify-content: center; gap: 10px; }
+.cake-actions button {
+  min-height: 42px; padding: 8px 15px; border: 1px solid #b59b7b; border-radius: 4px;
+  background: #f4e4cb; color: var(--wine); font-size: 14px; font-weight: 700;
+}
+.sheet-tabs:has(.sheet-tab:nth-child(12)) { top: 8%; gap: 4px; }
+.sheet-tabs:has(.sheet-tab:nth-child(12)) .sheet-tab { height: 28px; }
+@media (max-width: 600px) {
+  .cake-sheet-content .sheet-heading h2 { font-size: clamp(33px, 9vw, 48px); }
+  .cake-stage { margin: 10px auto; }
+  .sheet-tabs:has(.sheet-tab:nth-child(12)) { gap: 5px; }
+  .sheet-tabs:has(.sheet-tab:nth-child(12)) .sheet-tab { height: 38px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flame { animation: none; }
+}
+
+@media (max-width: 360px) {
+  .candle { height: 28px; width: 16px; }
+  .flame { width: 58%; }
+}
+.candle.is-out { pointer-events: none; }
+
+@media (max-width: 600px) {
+  .cake-sheet-content .sheet-heading h2 { font-size: clamp(27px, 7.4vw, 44px); }
+  .sheet-tabs:has(.sheet-tab:nth-child(12)) {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    width: min(210px, 100%); margin: 15px auto 0;
+  }
+}
